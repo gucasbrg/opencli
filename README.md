@@ -84,6 +84,31 @@ opencli hackernews top --limit 5       # Public API, no browser needed
 opencli bilibili hot --limit 5         # Browser command (requires Extension)
 ```
 
+### 4. AI Agent (New!)
+
+Let an AI agent operate your browser with natural language. Supports Anthropic and OpenAI:
+
+```bash
+# Configure (one-time)
+export OPENCLI_PROVIDER=anthropic       # or openai
+export OPENCLI_MODEL=sonnet             # model alias
+export OPENCLI_API_KEY=sk-ant-...       # your API key
+export OPENCLI_BASE_URL=https://...     # optional: API proxy
+
+# Run
+opencli operate "go to Hacker News and extract the top 5 stories"
+opencli operate --url https://github.com/trending "extract top 3 trending repos"
+```
+
+Save successful operations as reusable commands (no AI needed for replay):
+
+```bash
+opencli operate --save-as hn/top "get top 5 HN stories" --url https://news.ycombinator.com
+opencli hn top   # Runs without AI from now on
+```
+
+See [OPERATE.md](./OPERATE.md) for full documentation, configuration, and troubleshooting.
+
 ### Update
 
 ```bash
